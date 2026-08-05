@@ -1,0 +1,41 @@
+# Kanıt-zinciri plugin — .gitignore
+# Bu depo bir metodoloji paketidir; içine ASLA gerçek proje verisi girmez.
+
+# Sırlar / anahtarlar
+*.key
+*.pem
+*.pfx
+*.p12
+*.crt
+*.der
+*.jks
+*.keystore
+secrets/
+.env
+.env.*
+
+# Gerçek çalışma verisi (bu depoda YALNIZ kurgu örnek bulunur)
+**/real_data/
+**/gercek_veri/
+*.jsonl.local
+journal.jsonl
+checkpoint.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Editör / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

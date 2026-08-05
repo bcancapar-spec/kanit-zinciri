@@ -1,0 +1,22 @@
+{
+  "name": "kanit-zinciri",
+  "version": "0.1.0",
+  "description": "Kanıt-zincirli çalışma metodolojisi. Her aşama diske kanıt bırakır, hiçbir şey sessizce geçmez, her iddia ölçümle doğrulanır. Append-only hash-zincirli koordinasyon günlüğü (ACTION_INTENT/ACTION_RESULT/DECISION/HANDOFF), fail-closed hassas veri kapısı, bağımsız denetim turu (iddia→ölçüm→hüküm), fiziksel artefakt zorunluluğu ve devir belgesi disiplini. Uzun soluklu, çok oturumlu, çok ajanlı ve yüksek riskli projeler için; bağlam sıkıştığında, oturum düştüğünde veya iş başka bir modele devredildiğinde çalışmanın nerede kaldığı ve neyin gerçekten doğrulandığı diskten okunabilir kalır.",
+  "author": {
+    "name": "Av. Bayram Can Çapar",
+    "email": "b.cancapar@gmail.com"
+  },
+  "keywords": [
+    "metodoloji",
+    "audit-trail",
+    "hash-chain",
+    "journal",
+    "evidence",
+    "fail-closed",
+    "privacy",
+    "handoff",
+    "multi-agent",
+    "verification"
+  ],
+  "license": "MIT"
+}

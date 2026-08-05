@@ -1,0 +1,85 @@
+{
+  "_aciklama": "Kanit Zinciri hassas veri on-onleyici tarama kurallari + kanonik hassas dosya-desen listesi. scripts/hassas_tarama.py bu dosyayi okur; kurallar KODA GOMULU DEGILDIR (tek kaynak burasi, elle senkron tutulmaz). Kural adlari satir-ici waiver gramerinde (`gizlilik-allow:<kural-adi>:<kisa-gerekce>`) aynen kullanilir - bir kural adini degistirmek mevcut waiver'lari SESSIZCE gecersizlestirir (fail-closed yonde, ama bilincli yapilmali). Desenler heuristiktir: amac sifir yanlis-pozitif degil, sifir SESSIZ GECIS.",
+  "icerik_kurallari": [
+    {
+      "ad": "ulusal_kimlik_no_adayi",
+      "aciklama": "11 haneli, 0 ile baslamayan sayi. Bircok ulkenin kimlik numarasi checksum tasir; regex checksum DOGRULAYAMAZ - bu yalniz bir ADAY tespitidir (heuristik, kasitli genis).",
+      "regex": "\\b[1-9]\\d{10}\\b"
+    },
+    {
+      "ad": "iban_adayi",
+      "aciklama": "IBAN adayi: iki harfli ulke kodu + iki kontrol hanesi + 11-30 alfanumerik (arada bosluk olabilir).",
+      "regex": "\\b[A-Z]{2}\\d{2}(?:[ ]?[A-Z0-9]){11,30}\\b"
+    },
+    {
+      "ad": "kredi_karti_adayi",
+      "aciklama": "Bilinen kart onekleriyle (Visa/Mastercard/Amex/Discover) baslayan 15-16 haneli dizi; bosluk veya tire ile gruplanmis olabilir.",
+      "regex": "\\b(?:4\\d{3}|5[1-5]\\d{2}|3[47]\\d{2}|6(?:011|5\\d{2}))[ -]?\\d{4}[ -]?\\d{4}[ -]?\\d{2,4}\\b"
+    },
+    {
+      "ad": "telefon_adayi",
+      "aciklama": "Alan kodlu telefon numarasi adayi: opsiyonel ulke kodu + parantezli veya 0 ile baslayan alan kodu + 3-2-2 gruplama. Surum/tarih gibi cikplak sayi dizilerini elemek icin alan kodu ZORUNLU tutulmustur.",
+      "regex": "(?<![\\w.])(?:\\+\\d{1,3}[ .-]?)?(?:\\(\\d{2,4}\\)|0\\d{2,4})[ .-]?\\d{3}[ .-]?\\d{2}[ .-]?\\d{2}(?![\\w.])"
+    },
+    {
+      "ad": "eposta_adresi",
+      "aciklama": "E-posta adresi (kisisel veri; ornek/placeholder adresler de yakalanir - muafiyet satir-ici waiver ile verilir).",
+      "regex": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+    },
+    {
+      "ad": "uzun_base64_blok",
+      "aciklama": "200+ karakterlik kesintisiz base64/binary blok: anahtar, sertifika veya gomulu belge sizintisi adayi.",
+      "regex": "[A-Za-z0-9+/]{200,}={0,2}"
+    },
+    {
+      "ad": "private_key_blogu",
+      "aciklama": "PEM ozel anahtar basligi (BEGIN ... PRIVATE KEY kalibi; aradaki kelime anahtar tipini belirtir).",
+      "regex": "BEGIN\\s+(?:[A-Z0-9]+\\s+)*PRIVATE KEY"
+    },
+    {
+      "ad": "bilinen_anahtar_oneki",
+      "aciklama": "Bilinen servis anahtari onekleri (OpenAI, AWS, GitHub, Slack, Google, GitLab) + ardindan uzun token govdesi.",
+      "regex": "\\b(sk-|AKIA|ghp_|gho_|ghs_|github_pat_|xox[baprs]-|AIza|glpat-|ya29\\.)[A-Za-z0-9_\\-]{8,}"
+    },
+    {
+      "ad": "gizli_atama",
+      "aciklama": "Sir tasiyan bir degiskene tirnakli uzun deger atanmasi (password/parola/api_key/secret/token/pin).",
+      "regex": "(?i)\\b(?:password|passwd|parola|api[_-]?key|apikey|secret|token|pin)\\b\\s*[:=]\\s*[\"'][^\"']{6,}[\"']"
+    },
+    {
+      "ad": "yetkilendirme_basligi",
+      "aciklama": "HTTP Authorization basligi icinde tasinan Bearer/Basic kimlik bilgisi.",
+      "regex": "(?i)authorization\\s*[:=]\\s*[\"']?(?:bearer|basic)\\s+[A-Za-z0-9._~+/=-]{8,}"
+    },
+    {
+      "ad": "gomulu_belge_izi",
+      "aciklama": "Metin icine sizmis ikili belge izi: PDF sihirli baytlari veya base64'lenmis PDF oneki - gomulu belge/ek sizintisi adayi. NOT: desen govdesi kacisli yazilmistir (tire kacisli, son rakam tek-elemanli karakter sinifi) - anlami AYNIDIR, ama boylece kuralin KENDI metni kendi kuralini tetiklemez. JSON'da satir-ici waiver yazilamadigi icin tercih edilen yol budur.",
+      "regex": "(?:%PDF\\-|JVBERi[0])"
+    }
+  ],
+  "_satir_kacis_isaretleri_notu": "Genel yakinlik/pencere muafiyeti (satirda 'KURGU'/'MASKELI' gecmesi) BILINCLI OLARAK YOKTUR ve tarayici tarafindan TUKETILMEZ. Gercek gorunumlu bir deger, yaninda boyle bir etiket bulunsa BILE bulgu uretir - kok neden: etiket yazmak ucuz, sizinti pahalidir. Muafiyet YALNIZ pozitif ve gerekceli tek yoldan verilir: satir-ici `gizlilik-allow:<kural-adi>:<kisa-gerekce>` (kural adi VE gerekce bos olamaz, aksi halde waiver hicbir seyi muaf tutmaz).",
+  "satir_kacis_isaretleri": [],
+  "hassas_dosya_desenleri": [
+    "*.pem",
+    "*.key",
+    "*.pfx",
+    "*.p12",
+    "*.jks",
+    "*.keystore",
+    "*.crt",
+    "*.der",
+    "*.ppk",
+    "id_rsa*",
+    "id_ed25519*",
+    "id_ecdsa*",
+    ".env*",
+    "credentials*",
+    "*.dpapi",
+    "*.dpapi.meta.json",
+    "secrets/",
+    "private/",
+    "*.db*",
+    "*.sqlite*",
+    "*.log"
+  ]
+}

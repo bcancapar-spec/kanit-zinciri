@@ -1,0 +1,14 @@
+{
+  "name": "kanit-zinciri",
+  "owner": {
+    "name": "Av. Bayram Can Çapar",
+    "email": "b.cancapar@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "kanit-zinciri",
+      "source": "./",
+      "description": "Kanıt-zincirli çalışma metodolojisi: hash-zincirli koordinasyon günlüğü, fail-closed hassas veri kapısı, bağımsız denetim turu, fiziksel artefakt zorunluluğu, devir belgesi."
+    }
+  ]
+}

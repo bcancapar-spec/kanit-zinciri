@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kanit-zinciri/schemas/checkpoint.schema.json",
+  "title": "Kanit Zinciri checkpoint anlik-goruntusu",
+  "description": "Bir journal'in dogrulanmis son durumunun atomik anlik-goruntusu. Kesinti (crash, baglam kaybi, yeni oturum) sonrasi hizli devam icin okunur: checkpoint ile journal'in GERCEK son durumu uyusmuyorsa bu bir DRIFT'tir ve devam etmeden once incelenmelidir. Checkpoint yalniz journal dogrulamasi TEMIZ ise yazilir - bozuk bir zincirin uzerine 'temiz' checkpoint ilan edilmez.",
+  "type": "object",
+  "required": [
+    "journal_path",
+    "entry_count",
+    "last_sequence",
+    "last_entry_hash",
+    "updated_at"
+  ],
+  "properties": {
+    "journal_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Anlik-goruntusu alinan journal dosyasinin yolu."
+    },
+    "entry_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Journal'daki tam (parse edilebilir) satir sayisi."
+    },
+    "last_sequence": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Son girdinin sequence degeri; journal bossa null."
+    },
+    "last_entry_hash": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Son girdinin entry_hash degeri; journal bossa null. Devam eden bir turun zincire dogru noktadan baglandigi bu deger ile dogrulanir."
+    },
+    "updated_at": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Checkpoint'in yazildigi an (ISO-8601, saat dilimi ofseti dahil)."
+    }
+  },
+  "additionalProperties": true
+}

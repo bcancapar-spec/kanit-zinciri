@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kanit-zinciri/schemas/journal-girdi.schema.json",
+  "title": "Kanit Zinciri journal girdisi (JSONL tek satir)",
+  "description": "Append-only, hash-zincirli journal dosyasindaki TEK bir satirin semasi. Her satir tam bir JSON nesnesidir. entry_hash, entry_hash ALANI HARIC tutularak kurulan kanonik JSON'un (sort_keys=True, ensure_ascii=False, separators=(',',':')) sha256 hex ozetidir; prev_hash bir onceki girdinin entry_hash'idir, ilk girdide 'GENESIS'. Serbest ek alanlar (files_changed, tests, decision, why, next_owner, requirement_ids vb.) SERBESTTIR ve hash'e DAHILDIR.",
+  "type": "object",
+  "required": [
+    "sequence",
+    "timestamp",
+    "action_type",
+    "agent_id",
+    "run_id",
+    "model",
+    "role",
+    "summary",
+    "prev_hash",
+    "entry_hash"
+  ],
+  "properties": {
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1'den baslar, her girdide TAM BIR artar. Bosluk veya tekrar zincir hatasidir."
+    },
+    "timestamp": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ISO-8601, saniye hassasiyetinde, saat dilimi ofseti dahil (orn. 2026-01-01T09:00:00+03:00)."
+    },
+    "action_type": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Girdi turu. Cekirdek turler: JOURNAL_INIT, ACTION_INTENT, ACTION_RESULT, ASSIGNMENT, DECISION. Proje kendi turlerini ekleyebilir - liste kapali DEGILDIR.",
+      "examples": [
+        "JOURNAL_INIT",
+        "ACTION_INTENT",
+        "ACTION_RESULT",
+        "ASSIGNMENT",
+        "DECISION"
+      ]
+    },
+    "agent_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Girdiyi yazan ajanin/rolun kararli kimligi."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Ayni turu/kosumu bir arada tutan kimlik."
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Girdiyi ureten model/arac adi - kanitin kim tarafindan uretildigi geriye donuk sorulabilsin diye zorunludur."
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Yazanin o turdaki rolu (orn. executor, reviewer, orchestrator)."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tek satirlik, MASKELENMIS ozet. Ham hassas veri icermez - yazim aninda gizlilik kapisindan gecer."
+    },
+    "prev_hash": {
+      "type": "string",
+      "pattern": "^(GENESIS|[0-9a-f]{64})$",
+      "description": "Bir onceki girdinin entry_hash'i; ilk girdide 'GENESIS'."
+    },
+    "entry_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Bu girdinin sha256 ozeti (kendisi HARIC tutularak hesaplanir)."
+    }
+  },
+  "additionalProperties": true
+}
