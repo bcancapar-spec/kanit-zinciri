@@ -1,10 +1,12 @@
 # Bilinen tarama bulguları (bu deponun kendisinde)
 
-Bu paket kendi aracıyla kendini tarar. Aşağıdaki dört bulgu **bilinçlidir ve kabul
+Bu paket kendi aracıyla kendini tarar. Aşağıdaki bulgular **bilinçlidir ve kabul
 edilmiştir**; sızıntı değildir. Burada belgelenmelerinin sebebi, `kz-gizlilik`'in kuralı:
 *bir bulgu ya düzeltilir ya gerekçelendirilir — sessizce görmezden gelinmez.*
 
-Son tarama: **24 dosya / 3501 satır → 4 bulgu**, hepsi aşağıda.
+Son tarama: **25 dosya / 3563 satır → 2 açık bulgu** (§1–2). Başlangıçta 8 bulgu vardı;
+altısı düzeltildi (§3 ve "düzeltilenler" bölümü), ikisi biçim kısıtı nedeniyle
+gerekçelendirilerek bırakıldı.
 
 ## 1–2. Manifest dosyalarındaki e-posta
 
@@ -16,24 +18,30 @@ Son tarama: **24 dosya / 3501 satır → 4 bulgu**, hepsi aşağıda.
 | Neden kabul | Paket **yazarının kendi** iletişim bilgisi. Plugin manifest şeması bu alanı bekler; üçüncü bir kişinin verisi değildir |
 | Neden waiver yok | JSON yorum satırı desteklemez, satır-içi `gizlilik-allow:` işareti konulamaz |
 
-## 3–4. Desen dosyasının kendi desenlerini içermesi
+## 3–4. Bu belgenin kendisi <!-- gizlilik-allow:gomulu_belge_izi:asagidaki aciklama kural adi anlatiyor, veri degil -->
 
 | | |
 |---|---|
-| Nerede | `schemas/hassas-desenler.json:57` (iki eşleşme) |
+| Nerede | `docs/BILINEN-BULGULAR.md` (bu dosya) |
 | Kural | `gomulu_belge_izi` |
-| Neden bulgu | Kuralın kendisi (`%PDF-`, `JVBERi0` gibi imza dizeleri) dosyada **düz metin olarak** durur; tarayıcı onu veri sanır |
-| Neden kabul | Bunlar veri değil, **kuralın tanımı**. Bir desen kataloğunun kendi desenlerini içermesi kaçınılmazdır |
-| Neden waiver yok | Aynı sebep — JSON yorum desteklemez |
+| Neden bulgu | Bu belge, yakalanan kuralı **anlatırken** ondan söz eder. Tarayıcı bağlam bilmez; açıklamayı da veri sanar |
+| Neden kabul | İçerik bir belge imzası değil, o imzayı **tarif eden metin**. Sorunu anlatan belgenin sorunun kendisine düşmesi bu sınıfın doğasıdır |
+| Nasıl kapatıldı | Bölüm başlığına HTML yorumu olarak gerekçeli waiver konuldu |
+
+Bu bulgu, paketin yazımı sırasında **gerçekten** yaşandı: belge yazıldıktan sonra yapılan
+tarama onu yakaladı. Kaydı buraya konuluyor çünkü metodolojinin iddiası tam da bu — araç
+kendi belgesini bile denetler ve bulgu gerekçelendirilmeden geçilmez.
 
 ## Aynı sınıftan olup düzeltilenler
 
-Dört bulgu daha vardı; onlar satır-içi waiver ile kapatıldı, çünkü bulundukları dosya
-biçimi yorum destekliyordu:
+Bu bulguların hepsi "desen tanımı, veriyle karıştırıldı" sınıfındandı ve kapatıldı:
 
-- `scripts/kanit_journal.py:114` — desen tanımı (Python yorumu)
-- `agents/kz-gizlilik-denetcisi.md:34` ve `agents/kz-rapor-katibi.md:57` — kural adı örneği
-  (HTML yorumu)
+- `schemas/hassas-desenler.json` — desen kataloğu kendi desenlerini içeriyordu. JSON yorum
+  desteklemediği için satır-içi waiver konulamadı; bunun yerine **anlamı aynı, kaçışlı
+  yazım** kullanıldı ve eşdeğerliği testle doğrulandı.
+- `scripts/kanit_journal.py:114` — desen tanımı (Python satır-içi yorumu ile waiver)
+- `agents/kz-gizlilik-denetcisi.md` ve `agents/kz-rapor-katibi.md` — kural adı örneği
+  (HTML yorumu ile waiver)
 
 Kullanılan biçim:
 
